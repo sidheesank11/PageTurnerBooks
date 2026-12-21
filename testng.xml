@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="PageTurner Books Suite" parallel="none" thread-count="1">
+    <test name="Selenium Operations">
+        <classes>
+            <class name="com.pageturner.tests.NavigationTest"/>
+            <class name="com.pageturner.tests.TextAndButtonTest"/>
+            <class name="com.pageturner.tests.ClickAndKeysTest"/>
+            <class name="com.pageturner.tests.CheckboxAndRadioTest"/>
+            <class name="com.pageturner.tests.ManageAndWindowTest"/>
+        </classes>
+    </test>
+</suite>

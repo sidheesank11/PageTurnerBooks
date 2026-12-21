@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PageTurner Books - Order Add-ons (Checkbox Demo)</title>
+<style>
+  body { font-family:Arial,sans-serif; max-width:480px; margin:40px auto; }
+  label { display:block; margin:10px 0; }
+  #summary { margin-top:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+  <h2>Choose Your Order Add-ons</h2>
+  <label><input type="checkbox" id="chkGiftWrap" data-label="Gift Wrap"> Gift Wrap</label>
+  <label><input type="checkbox" id="chkExpressDelivery" data-label="Express Delivery" checked> Express Delivery</label>
+  <label><input type="checkbox" id="chkBookmarkSet" data-label="Bookmark Set"> Bookmark Set</label>
+  <label><input type="checkbox" id="chkDisabledOption" data-label="Signed Edition" disabled> Signed Edition (Sold Out)</label>
+
+  <div id="summary"></div>
+
+  <script>
+    const boxes = document.querySelectorAll('input[type=checkbox]');
+    function updateSummary() {
+      const selected = Array.from(boxes).filter(b => b.checked).map(b => b.dataset.label);
+      document.getElementById('summary').textContent = 'Selected: ' + selected.join(', ');
+    }
+    boxes.forEach(b => b.addEventListener('change', updateSummary));
+    updateSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageTurner Books | Online Bookstore &amp; Library</title>
+<style>
+  :root { --ink:#2b2118; --paper:#fbf6ee; --accent:#9c3d1f; --accent-dark:#7a2e16; --line:#e3d8c6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--paper); }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line);
+           display:flex; align-items:center; justify-content:space-between; padding:12px 28px; flex-wrap:wrap; gap:10px; }
+  .brand { font-size:1.4rem; font-weight:bold; color:var(--accent); }
+  nav { display:flex; gap:20px; }
+  nav a { color:var(--ink); text-decoration:none; font-family:Arial,sans-serif; font-size:.95rem; padding:4px 0; }
+  nav a.active, nav a:hover { color:var(--accent); border-bottom:2px solid var(--accent); }
+  button, .btn { font-family:Arial,sans-serif; background:var(--accent); color:#fff; border:0; border-radius:6px;
+                 padding:10px 18px; font-size:.95rem; cursor:pointer; }
+  button:hover { background:var(--accent-dark); }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  .page { display:none; }
+  .page.active { display:block; }
+  h1 { font-size:2.4rem; line-height:1.2; margin-top:10px; }
+  h2 { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .price { font-size:1.6rem; color:var(--accent); font-weight:bold; }
+  form { background:#fff; border:1px solid var(--line); border-radius:10px; padding:24px; max-width:480px; }
+  label { display:block; margin:14px 0 4px; font-family:Arial,sans-serif; font-size:.9rem; }
+  input[type=text], input[type=email], input[type=tel], input[type=number] {
+    width:100%; padding:10px; border:1px solid #cbbfa8; border-radius:6px; font-size:1rem; }
+  .radio-row { display:flex; gap:20px; font-family:Arial,sans-serif; }
+  .radio-row label { display:inline-flex; align-items:center; gap:6px; margin:0; }
+  form button { margin-top:20px; }
+  .results { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:480px; }
+  .results div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .results span { display:block; font-size:1.4rem; font-weight:bold; color:var(--accent); margin-top:6px; }
+  #formSuccess { display:none; margin-top:18px; padding:14px; background:#e8f4e5; border:1px solid #a9d3a0; border-radius:8px; max-width:480px; }
+  #authModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:50; align-items:center; justify-content:center; }
+  #authModal.open { display:flex; }
+  .modal-box { background:#fff; padding:28px; border-radius:12px; width:340px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">&#128214; PageTurner Books</div>
+  <nav>
+    <a class="nav-link" href="#home">Home</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#calculator">Calculator</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+  <button id="authBtn" type="button">Member Login</button>
+</header>
+
+<main>
+  <section id="page-home" class="page">
+    <h1>Find Your Next Great Read at PageTurner Books</h1>
+    <p>Buy new bestsellers, borrow from our community library, and join a reading circle near you.</p>
+    <div class="grid">
+      <div class="card"><h3>New Arrivals</h3><p>Fresh fiction, non-fiction, and children's titles every week.</p></div>
+      <div class="card"><h3>Lending Library</h3><p>Borrow up to five books at a time with a membership.</p></div>
+      <div class="card"><h3>Book Clubs</h3><p>Monthly meetups with authors and fellow readers.</p></div>
+    </div>
+  </section>
+
+  <section id="page-about" class="page">
+    <h2>About PageTurner Books</h2>
+    <p>Founded by a group of avid readers, PageTurner Books combines a neighbourhood bookstore with a lending library of over 20,000 titles.</p>
+    <p>Our mission is simple: make great stories easy to find and affordable to enjoy.</p>
+  </section>
+
+  <section id="page-calculator" class="page">
+    <h2>Reading Budget Calculator</h2>
+    <p>Estimate how much you will spend on books each month and each year.</p>
+    <form id="bookBudgetForm">
+      <label>Preferred format</label>
+      <div class="radio-row">
+        <label><input type="radio" name="calcFormat" value="paperback" checked> Paperback</label>
+        <label><input type="radio" name="calcFormat" value="hardcover"> Hardcover</label>
+      </div>
+      <label for="calcBooks">Books per month</label>
+      <input type="number" id="calcBooks" value="4" min="1" max="100">
+      <label for="calcPrice">Average price per book (₹)</label>
+      <input type="number" id="calcPrice" value="350" min="1">
+      <button type="submit">Calculate</button>
+    </form>
+    <div class="results">
+      <div>Monthly cost<span id="resMonthlyCost"></span></div>
+      <div>Yearly cost<span id="resYearlyCost"></span></div>
+    </div>
+  </section>
+
+  <section id="page-pricing" class="page">
+    <h2>Membership Pricing</h2>
+    <div class="grid">
+      <div class="card"><h3>Reader</h3><div class="price">₹199 / month</div><p>Borrow 2 books at a time.</p></div>
+      <div class="card"><h3>Bookworm</h3><div class="price">₹399 / month</div><p>Borrow 5 books and get 10% off purchases.</p></div>
+      <div class="card"><h3>Scholar</h3><div class="price">₹699 / month</div><p>Unlimited borrowing plus early access to new releases.</p></div>
+    </div>
+  </section>
+
+  <section id="page-contact" class="page">
+    <h2>Get Your Free 7-Day Reader Pass</h2>
+    <form id="contactForm">
+      <label for="name">Full name</label>
+      <input type="text" id="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone">
+      <button type="submit">Claim My Pass</button>
+    </form>
+    <div id="formSuccess"></div>
+  </section>
+</main>
+
+<div id="authModal">
+  <div class="modal-box">
+    <h3>Member Login</h3>
+    <label for="authEmail">Email</label>
+    <input type="email" id="authEmail">
+    <button type="button" id="authClose" style="margin-top:16px">Close</button>
+  </div>
+</div>
+
+<script>
+  const pages = ['home', 'about', 'calculator', 'pricing', 'contact'];
+
+  function route() {
+    const hash = (location.hash || '#home').slice(1);
+    const id = pages.includes(hash) ? hash : 'home';
+    pages.forEach(p => document.getElementById('page-' + p).classList.toggle('active', p === id));
+    document.querySelectorAll('nav a.nav-link').forEach(a =>
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  function formatRupees(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calculate() {
+    const books = parseFloat(document.getElementById('calcBooks').value) || 0;
+    const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+    const format = document.querySelector('input[name="calcFormat"]:checked').value;
+    const multiplier = format === 'hardcover' ? 1.8 : 1;
+    const monthly = books * price * multiplier;
+    document.getElementById('resMonthlyCost').textContent = formatRupees(monthly) + ' / month';
+    document.getElementById('resYearlyCost').textContent = formatRupees(monthly * 12) + ' / year';
+  }
+  document.getElementById('bookBudgetForm').addEventListener('submit', e => { e.preventDefault(); calculate(); });
+  calculate();
+
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const box = document.getElementById('formSuccess');
+    box.textContent = 'Thank you, ' + name + '! Your Free Reader Pass is on its way to your inbox.';
+    box.style.display = 'block';
+  });
+
+  const modal = document.getElementById('authModal');
+  function openModal() { modal.classList.add('open'); document.getElementById('authEmail').focus(); }
+  function closeModal() { modal.classList.remove('open'); }
+  document.getElementById('authBtn').addEventListener('click', openModal);
+  document.getElementById('authClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
