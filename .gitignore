@@ -1,0 +1,11 @@
+target/
+
+# Eclipse / VS Code project metadata
+.classpath
+.project
+.settings/
+.vscode/
+
+# Build and IDE output
+*.class
+*.log
